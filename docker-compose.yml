@@ -22,12 +22,13 @@ services:
       - "4095:4095"
     environment:
       PORT: "4095"
+      PYTHONPATH: /app
       APP_API_URL: http://orbita-app-api:8000
       APP_WEB_URL: http://orbita-app-web:80
       REDIS_URL: redis://orbita-redis:6379/0
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
     networks: [proxy_net, orbita_net]
-    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "4095"]
+    command: ["python", "-m", "uvicorn", "main:app", "--app-dir", "/app/svc", "--host", "0.0.0.0", "--port", "4095"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:4095/healthz',timeout=3)"]
       interval: 30s
@@ -45,11 +46,13 @@ services:
     restart: unless-stopped
     expose: ["8000"]
     environment:
+      PYTHONPATH: /app
+    environment:
       DATABASE_URL: ${DATABASE_URL}
       REDIS_URL: ${REDIS_URL}
       NCIDE_API_KEY: ${NCIDE_API_KEY}
     networks: [orbita_net]
-    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["python", "-m", "uvicorn", "main:app", "--app-dir", "/app/svc", "--host", "0.0.0.0", "--port", "8000"]
     depends_on: [orbita-db, orbita-redis]
 
   orbita-app-web:
@@ -74,11 +77,12 @@ services:
       - "4098:4098"
     environment:
       PORT: "4098"
+      PYTHONPATH: /app
       OFFICE_API_URL: http://orbita-office-api:8001
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
       REDIS_URL: ${REDIS_URL}
     networks: [proxy_net, orbita_net]
-    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "4098"]
+    command: ["python", "-m", "uvicorn", "main:app", "--app-dir", "/app/svc", "--host", "0.0.0.0", "--port", "4098"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:4098/healthz',timeout=3)"]
       interval: 30s
@@ -96,12 +100,14 @@ services:
     restart: unless-stopped
     expose: ["8001"]
     environment:
+      PYTHONPATH: /app
+    environment:
       DATABASE_URL: ${DATABASE_URL}
       REDIS_URL: ${REDIS_URL}
       NCIDE_API_KEY: ${NCIDE_API_KEY}
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
     networks: [orbita_net]
-    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
+    command: ["python", "-m", "uvicorn", "main:app", "--app-dir", "/app/svc", "--host", "0.0.0.0", "--port", "8001"]
     depends_on: [orbita-db, orbita-redis]
 
   orbita-office-worker:
@@ -115,13 +121,15 @@ services:
     restart: unless-stopped
     expose: ["8002"]
     environment:
+      PYTHONPATH: /app
+    environment:
       DATABASE_URL: ${DATABASE_URL}
       REDIS_URL: ${REDIS_URL}
       NCIDE_API_KEY: ${NCIDE_API_KEY}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
       OFFICE_API_URL: http://orbita-office-api:8001
     networks: [orbita_net]
-    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8002"]
+    command: ["python", "-m", "uvicorn", "main:app", "--app-dir", "/app/svc", "--host", "0.0.0.0", "--port", "8002"]
     depends_on: [orbita-db, orbita-redis]
 
   orbita-db:
