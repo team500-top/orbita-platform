@@ -23,3 +23,6 @@ GitHub — единственный источник истины (§34.9), об
 
 ## Переменные окружения
 См. `.env.example`. Секреты — только в Vaultwarden (`NCIDE_API_KEY`, `INTERNAL_TOKEN`, `TELEGRAM_BOT_TOKEN`).
+
+## Переиспользование Ярус-1 рантайма (INFRA §40.6)
+Образ `ghcr.io/berriai/litellm:main-stable` уже содержит `fastapi`, `uvicorn`, `httpx`, `psycopg` (v3) и используется как общий рантайм для Python-сервисов Орбиты через bind-mount кода из GitHub. На US2 не выполняется `docker compose build` (INFRA §4.1): деплой — `docker compose up -d --no-build`.

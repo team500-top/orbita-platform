@@ -1,12 +1,12 @@
 import json
 from contextlib import contextmanager
-import psycopg2
-from psycopg2.extras import RealDictCursor
+import psycopg
+from psycopg.rows import dict_row
 from config import database_url
 
 @contextmanager
 def conn():
-    c = psycopg2.connect(database_url())
+    c = psycopg.connect(database_url(), autocommit=False)
     try:
         yield c
         c.commit()
@@ -18,7 +18,7 @@ def conn():
 
 def query(sql, params=None, fetch=False):
     with conn() as c:
-        with c.cursor(cursor_factory=RealDictCursor) as cur:
+        with c.cursor(row_factory=dict_row) as cur:
             cur.execute(sql, params)
             if fetch:
                 return [dict(r) for r in cur.fetchall()]

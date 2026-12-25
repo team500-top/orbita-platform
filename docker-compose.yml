@@ -10,7 +10,12 @@ networks:
 
 services:
   orbita-app-gateway:
-    image: ghcr.io/team500-top/orbita-app-gateway:${APP_IMAGE_TAG:-latest}
+    image: ghcr.io/berriai/litellm:main-stable
+    entrypoint: [""]
+    working_dir: /app
+    volumes:
+      - ./services/common:/app/common:ro
+      - ./services/app-gateway:/app/svc:ro
     container_name: orbita-app-gateway
     restart: unless-stopped
     ports:
@@ -22,6 +27,7 @@ services:
       REDIS_URL: redis://orbita-redis:6379/0
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
     networks: [proxy_net, orbita_net]
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "4095"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:4095/healthz',timeout=3)"]
       interval: 30s
@@ -29,7 +35,12 @@ services:
       retries: 5
 
   orbita-app-api:
-    image: ghcr.io/team500-top/orbita-app-api:${APP_IMAGE_TAG:-latest}
+    image: ghcr.io/berriai/litellm:main-stable
+    entrypoint: [""]
+    working_dir: /app
+    volumes:
+      - ./services/common:/app/common:ro
+      - ./services/app-api:/app/svc:ro
     container_name: orbita-app-api
     restart: unless-stopped
     expose: ["8000"]
@@ -38,6 +49,7 @@ services:
       REDIS_URL: ${REDIS_URL}
       NCIDE_API_KEY: ${NCIDE_API_KEY}
     networks: [orbita_net]
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
     depends_on: [orbita-db, orbita-redis]
 
   orbita-app-web:
@@ -50,7 +62,12 @@ services:
     networks: [orbita_net]
 
   orbita-office-gateway:
-    image: ghcr.io/team500-top/orbita-office-gateway:${OFFICE_IMAGE_TAG:-latest}
+    image: ghcr.io/berriai/litellm:main-stable
+    entrypoint: [""]
+    working_dir: /app
+    volumes:
+      - ./services/common:/app/common:ro
+      - ./services/office-gateway:/app/svc:ro
     container_name: orbita-office-gateway
     restart: unless-stopped
     ports:
@@ -61,6 +78,7 @@ services:
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
       REDIS_URL: ${REDIS_URL}
     networks: [proxy_net, orbita_net]
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "4098"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:4098/healthz',timeout=3)"]
       interval: 30s
@@ -68,7 +86,12 @@ services:
       retries: 5
 
   orbita-office-api:
-    image: ghcr.io/team500-top/orbita-office-api:${OFFICE_IMAGE_TAG:-latest}
+    image: ghcr.io/berriai/litellm:main-stable
+    entrypoint: [""]
+    working_dir: /app
+    volumes:
+      - ./services/common:/app/common:ro
+      - ./services/office-api:/app/svc:ro
     container_name: orbita-office-api
     restart: unless-stopped
     expose: ["8001"]
@@ -78,10 +101,16 @@ services:
       NCIDE_API_KEY: ${NCIDE_API_KEY}
       INTERNAL_TOKEN: ${INTERNAL_TOKEN}
     networks: [orbita_net]
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8001"]
     depends_on: [orbita-db, orbita-redis]
 
   orbita-office-worker:
-    image: ghcr.io/team500-top/orbita-office-worker:${OFFICE_IMAGE_TAG:-latest}
+    image: ghcr.io/berriai/litellm:main-stable
+    entrypoint: [""]
+    working_dir: /app
+    volumes:
+      - ./services/common:/app/common:ro
+      - ./services/office-worker:/app/svc:ro
     container_name: orbita-office-worker
     restart: unless-stopped
     expose: ["8002"]
@@ -92,6 +121,7 @@ services:
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
       OFFICE_API_URL: http://orbita-office-api:8001
     networks: [orbita_net]
+    command: ["python", "-m", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8002"]
     depends_on: [orbita-db, orbita-redis]
 
   orbita-db:
