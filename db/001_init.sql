@@ -98,3 +98,6 @@ CREATE TABLE IF NOT EXISTS finance_snapshots (
 );
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_pub_unique ON publications(publish_date,publish_time,resource,topic);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_okr_uniq ON okr_metrics(objective,kr_id,period);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_fin_uniq ON finance_snapshots(period);
