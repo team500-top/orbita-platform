@@ -1169,7 +1169,7 @@ INSERT INTO publications(publish_date,publish_time,resource,format,topic,service
 ('2027-07-09','15:00','Threads','Итог недели','Итоги полугодия и план на июль–декабрь','Сервис автопубликации','FREE','Ответы','queued'),
 ('2027-07-09','16:00','X','Итог недели','Итоги полугодия и план на июль–декабрь','Сервис автопубликации','FREE','Репосты','queued'),
 ('2027-07-09','16:30','DTF','Материал','Итоги полугодия и план на июль–декабрь','Сервис автопубликации','MAIN','Прочтения','queued'),
-('2027-07-09','17:00','Telegram-бот','Дайджест недели','Итоги полугодия и план на июль–декабрь','Сервис бота и воронки','FREE','Возврат, заявки','queued');
+('2027-07-09','17:00','Telegram-бот','Дайджест недели','Итоги полугодия и план на июль–декабрь','Сервис бота и воронки','FREE','Возврат, заявки','queued' ON CONFLICT DO NOTHING;
 
 INSERT INTO okr_metrics(objective,kr_id,period,target,service) VALUES
 ('O1','KR1','2027-01..07',110350,'S19'),
@@ -1183,7 +1183,7 @@ INSERT INTO okr_metrics(objective,kr_id,period,target,service) VALUES
 ('O3','KR9','2027-01..07',1170,'S06'),
 ('O3','KR10','2027-01..07',0,'S21'),
 ('O4','KR11','2027-01..07',10,'S12'),
-('O4','KR12','2027-01..07',30,'S23');
+('O4','KR12','2027-01..07',30,'S23' ON CONFLICT DO NOTHING;
 
 INSERT INTO finance_snapshots(period,revenue_usd,cogs_usd,opex_rub,ebitda_usd,club_members,tracking_clients) VALUES
 ('2027-01',1200,104,50000,570,10,0),
@@ -1192,4 +1192,4 @@ INSERT INTO finance_snapshots(period,revenue_usd,cogs_usd,opex_rub,ebitda_usd,cl
 ('2027-04',13150,3426,50000,9198,75,8),
 ('2027-05',19300,5060,50000,13714,110,11),
 ('2027-06',27700,7954,50000,19220,150,15),
-('2027-07',36900,10768,50000,25606,200,21);
+('2027-07',36900,10768,50000,25606,200,21 ON CONFLICT DO NOTHING;

@@ -96,3 +96,5 @@ CREATE TABLE IF NOT EXISTS finance_snapshots (
   club_members INT NOT NULL DEFAULT 0,
   tracking_clients INT NOT NULL DEFAULT 0
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_pub_unique ON publications(publish_date,publish_time,resource,topic);
